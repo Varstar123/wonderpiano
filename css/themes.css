@@ -1,0 +1,38 @@
+/* themes.css — swappable colour worlds. Each sets the accent trio + the glow
+   RGB used across glows, tiles and lighting. Applied via <html data-theme>. */
+
+[data-theme="aurora"] {
+  --bg-0: #080a12; --bg-1: #101430;
+  --accent: #63e6cf; --accent-2: #8f7bff; --accent-3: #ff6ea9;
+  --glow: 99, 230, 207;
+}
+
+[data-theme="neon"] {
+  --bg-0: #05060f; --bg-1: #0d0b24;
+  --accent: #00e5ff; --accent-2: #b026ff; --accent-3: #ff2e97;
+  --glow: 0, 229, 255;
+}
+
+[data-theme="sunset"] {
+  --bg-0: #0f0810; --bg-1: #2a1226;
+  --accent: #ffb347; --accent-2: #ff5e7e; --accent-3: #ff2e97;
+  --glow: 255, 179, 71;
+}
+
+[data-theme="candy"] {
+  --bg-0: #0c0a16; --bg-1: #241738;
+  --accent: #ff8fd8; --accent-2: #8a7bff; --accent-3: #7bf0ff;
+  --glow: 255, 143, 216;
+}
+
+[data-theme="mono"] {
+  --bg-0: #0a0b0e; --bg-1: #191c24;
+  --accent: #d7dcea; --accent-2: #9aa3bd; --accent-3: #c6ccdd;
+  --glow: 215, 220, 234;
+}
+
+[data-theme="midnight"] {
+  --bg-0: #05070f; --bg-1: #0a1330;
+  --accent: #4d8bff; --accent-2: #4dd6ff; --accent-3: #7b6bff;
+  --glow: 77, 139, 255;
+}

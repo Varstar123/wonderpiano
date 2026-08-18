@@ -1,0 +1,12 @@
+{
+  "name": "wonderpiano",
+  "version": "1.0.0",
+  "description": "A premium, playful web piano for enthusiasts — customizable keys, gorgeous light animations, a note highway, selectable tones, and MIDI support.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["piano", "web-audio", "music", "midi", "synth"],
+  "license": "MIT"
+}

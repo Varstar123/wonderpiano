@@ -1,0 +1,156 @@
+/* piano.css — the premium keybed: 3D keys, LUMI-style light strips, glow. */
+
+.piano-wrap {
+  position: relative; z-index: 2; width: 100%; max-width: 1440px; margin: 0 auto;
+  padding: 10px 12px 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #262a40 0%, #13151f 42%, #0b0c13 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+/* glowing light bar along the top of the keybed (LUMI vibe) */
+.piano-wrap::before {
+  content: ""; display: block; height: 5px; margin: 0 4px 11px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  background-size: 200% 100%;
+  box-shadow: 0 0 18px rgba(var(--glow), 0.55);
+  opacity: 0.9; animation: barflow 8s linear infinite;
+}
+@keyframes barflow { to { background-position: 200% 0; } }
+
+.piano {
+  position: relative; width: 100%;
+  height: clamp(140px, 27vh, 246px);
+  --white-count: 15;
+}
+
+/* ---- base key box (positioned by JS with left/width %) ---- */
+.key {
+  position: absolute; top: 0; height: 100%;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.key--white { z-index: 1; }
+.key--black { z-index: 3; height: 62%; }
+
+/* the visible face — inset 1px so neighbouring keys show a hairline gap */
+.key__face {
+  position: absolute; inset: 0 1px; border-radius: 3px 3px 7px 7px;
+  transition: transform .04s ease, filter .12s ease, box-shadow .12s ease;
+}
+.key--white .key__face {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5fb 46%, #dde2ee 88%, #cfd5e6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset -3px 0 4px rgba(60, 66, 92, 0.16),
+    inset 3px 0 3px rgba(255, 255, 255, 0.5),
+    0 4px 5px rgba(0, 0, 0, 0.35);
+  border-bottom: 3px solid rgba(150, 158, 184, 0.55);
+}
+.key--black .key__face {
+  inset: 0 2px;
+  background: linear-gradient(180deg, #3a3f55 0%, #1c2030 34%, #0c0e17 100%);
+  border-radius: 2px 2px 6px 6px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -6px 8px rgba(0, 0, 0, 0.6),
+    0 5px 8px rgba(0, 0, 0, 0.55);
+  border-bottom: 4px solid #05060b;
+}
+/* glossy top highlight on black keys */
+.key--black .key__face::after {
+  content: ""; position: absolute; inset: 3px 4px auto 4px; height: 26%;
+  border-radius: 4px; background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+}
+
+/* ---- LUMI light strip ---- */
+.key__strip {
+  position: absolute; z-index: 4; left: 20%; right: 20%; bottom: 9%; height: 7px;
+  border-radius: 5px; background: rgba(120, 128, 150, 0.28);
+  transition: background .1s ease, box-shadow .1s ease, transform .1s ease;
+  pointer-events: none;
+}
+.key--black .key__strip { bottom: 12%; background: rgba(150, 160, 190, 0.22); }
+
+/* ---- colored glow overlay (fills key with note colour) ---- */
+.key__glow {
+  position: absolute; z-index: 2; inset: 0; border-radius: 3px 3px 7px 7px;
+  background: radial-gradient(120% 90% at 50% 100%,
+    hsla(var(--hue), 95%, 62%, 0.95),
+    hsla(var(--hue), 90%, 55%, 0.35) 55%, transparent 75%);
+  opacity: 0; transition: opacity .12s ease; pointer-events: none; mix-blend-mode: screen;
+}
+
+/* ---- captions ---- */
+.key__cap {
+  position: absolute; z-index: 5; left: 0; right: 0; bottom: 20%;
+  text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.3px;
+  color: #9098b0; pointer-events: none; text-transform: uppercase;
+}
+.key--white .key__cap { color: #9098b0; }
+.key--black .key__cap { bottom: 12%; color: #aab0c8; font-size: 0.64rem; }
+.key__label {
+  position: absolute; z-index: 5; left: 0; right: 0; bottom: 6%;
+  text-align: center; font-size: 0.62rem; font-weight: 700; color: #aeb4c8; pointer-events: none;
+}
+.key--black .key__label { color: #cfd4e4; bottom: 30%; font-size: 0.54rem; }
+
+/* ---- pressed / active ---- */
+.key.is-active .key__face { transform: translateY(2px) scaleY(0.992); filter: brightness(1.02); }
+.key--white.is-active .key__face { box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset -3px 0 4px rgba(60,66,92,0.2), 0 2px 3px rgba(0,0,0,0.35); border-bottom-width: 1px; }
+.key--black.is-active .key__face { box-shadow: inset 0 2px 2px rgba(255,255,255,0.2), 0 2px 4px rgba(0,0,0,0.5); border-bottom-width: 2px; }
+
+.key.is-active .key__glow { opacity: 0.92; }
+.key.is-active .key__strip {
+  background: hsl(var(--hue), 92%, 62%);
+  box-shadow: 0 0 10px hsla(var(--hue), 95%, 60%, 0.95), 0 0 24px hsla(var(--hue), 95%, 55%, 0.7), 0 0 42px hsla(var(--hue), 95%, 50%, 0.4);
+  transform: scaleY(1.15);
+}
+
+/* strike flash */
+.key.is-strike .key__glow { animation: strike .5s var(--ease); }
+@keyframes strike {
+  0% { opacity: 1; filter: brightness(1.6); }
+  100% { opacity: 0.92; filter: brightness(1); }
+}
+
+/* ---- key-glow disabled ---- */
+body.no-keyglow .key__glow { opacity: 0 !important; }
+body.no-keyglow .key.is-active .key__strip { box-shadow: none; background: hsl(var(--hue), 60%, 55%); }
+
+/* ---- scale highlight ---- */
+.piano.scale-on .key:not(.in-scale) .key__face { filter: brightness(0.72) saturate(0.85); }
+.piano.scale-on .key.in-scale .key__strip { background: rgba(var(--glow), 0.5); }
+.piano.scale-on .key--white.in-scale .key__face { box-shadow: inset 0 2px 0 rgba(var(--glow), 0.7), inset 0 1px 0 rgba(255,255,255,0.9), inset -3px 0 4px rgba(60,66,92,0.16), 0 4px 5px rgba(0,0,0,0.35); }
+
+/* ---- remap arming ---- */
+.key.is-arming .key__face { animation: arm .8s ease-in-out infinite; box-shadow: 0 0 0 2px var(--accent), 0 0 18px var(--accent); }
+@keyframes arm { 50% { filter: brightness(1.3); } }
+
+/* ---- minimap ---- */
+.minimap { position: relative; z-index: 3; width: 100%; max-width: 1440px; margin: 8px auto 0; }
+.minimap__label { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; padding: 0 2px; }
+.minimap__label > span:first-child { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--text-mut); font-weight: 800; }
+.minimap__range { font-weight: 800; color: var(--accent); font-size: 0.82rem; }
+.minimap__hint { margin-left: auto; font-size: 0.7rem; color: var(--text-mut); }
+.minimap__track {
+  position: relative; height: 40px; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, #1a1d2c, #0e0f18); border: 1px solid var(--panel-brd);
+  cursor: pointer; --mm-white: #c7cde0; --mm-black: #14161f;
+}
+.minimap__keys { position: absolute; inset: 0; width: 100%; height: 100%; }
+.minimap__window {
+  position: absolute; top: -1px; bottom: -1px; z-index: 2;
+  border: 2px solid var(--accent); border-radius: 10px;
+  background: rgba(var(--glow), 0.14);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 0 20px -2px rgba(var(--glow), 0.7), inset 0 0 20px rgba(var(--glow), 0.12);
+  cursor: grab; display: flex; align-items: center; justify-content: space-between;
+}
+.minimap__window:active { cursor: grabbing; }
+.minimap__handle { width: 10px; height: 100%; cursor: ew-resize; position: relative; }
+.minimap__handle::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 3px; height: 44%; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.minimap__grip { flex: 1; height: 100%; }
+
+@media (max-width: 720px) {
+  .minimap__hint { display: none; }
+  .key__cap, .key__label { font-size: 0.58rem; }
+}

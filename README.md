@@ -44,7 +44,8 @@ Chromium-based browser.
   Clavinet, Harpsichord), bells & mallets (Celesta, Glockenspiel, Music Box,
   Vibraphone, Marimba, Xylophone, Kalimba, Steel Drum, Tubular Bells, Glass),
   organs & reeds (Cathedral/Rock Organ, Accordion, Harmonica), plucked (Nylon
-  Guitar, Harp, Pluck, **Aathi Lead** — an echoey homage to the *Kaththi* theme)
+  Guitar, Harp, Pluck) and a bright, singing **Aathi Strings** lead — a
+  string homage to the *Kaththi* theme with vibrato + echo
   and synths (Warm Pad, Strings, Choir, Square/Saw/Sine Lead, Synth Bass, 8-bit
   Chip). Shape them live with **Volume**, **Space** (reverb) and **Bright** knobs.
 - **6 visual themes** — Aurora, Neon, Sunset, Candy Pop, Platinum, Midnight.

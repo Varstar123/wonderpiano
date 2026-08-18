@@ -282,19 +282,21 @@ export const INSTRUMENTS = {
     filter: { type: "lowpass", base: 2600, keyTrack: 3, env: 4000, envDecay: 0.18, q: 2.5 },
   },
   aathi: {
-    // Inspired by the bright, echoey plucked lead of the "Aathi" / Kaththi
-    // theme (Anirudh). A synthesized homage — not the original sample.
-    name: "Aathi Lead (Kaththi)",
+    // "Aathi" (Kaththi, Anirudh) — a synthesized homage to the string-like
+    // melodic lead: a warm, singing bowed-string tone (saw ensemble, gentle bow
+    // swell, vibrato) with a touch of the signature echo.
+    name: "Aathi Strings (Kaththi)",
     partials: [
-      { type: "triangle", ratio: 1, gain: 0.85 },
-      { type: "sine", ratio: 2, gain: 0.45 },
-      { type: "sine", ratio: 3, gain: 0.2 },
-      { type: "sine", ratio: 4.1, gain: 0.1 },   // slight inharmonic shimmer
+      { type: "sawtooth", ratio: 1, gain: 0.55, detune: -6 },
+      { type: "sawtooth", ratio: 1, gain: 0.55, detune: 6 },  // ensemble width
+      { type: "sawtooth", ratio: 2, gain: 0.28 },             // upper edge (sharp)
+      { type: "sawtooth", ratio: 3, gain: 0.12 },
+      { type: "sine", ratio: 1, gain: 0.16 },                 // a little body
     ],
-    amp: { attack: 0.003, decay: 0.55, sustain: 0.14, release: 0.7, decayTail: 3 },
-    filter: { type: "lowpass", base: 2600, keyTrack: 2.8, env: 3800, envDecay: 0.4, q: 0.9 },
-    hammer: 0.18,
-    delaySend: 0.5,   // signature cascading echo
+    amp: { attack: 0.015, decay: 0.5, sustain: 0.8, release: 0.45 },
+    filter: { type: "lowpass", base: 2600, keyTrack: 2.6, env: 3400, envDecay: 0.3, q: 1.6 },
+    vibrato: { rate: 5.5, depth: 7 },   // singing vibrato
+    delaySend: 0.3,                     // touch of echo
   },
 
   // ---- Synths & pads ----

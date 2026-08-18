@@ -281,6 +281,21 @@ export const INSTRUMENTS = {
     amp: { attack: 0.002, decay: 0.35, sustain: 0.0, release: 0.2, decayTail: 1.2 },
     filter: { type: "lowpass", base: 2600, keyTrack: 3, env: 4000, envDecay: 0.18, q: 2.5 },
   },
+  aathi: {
+    // Inspired by the bright, echoey plucked lead of the "Aathi" / Kaththi
+    // theme (Anirudh). A synthesized homage — not the original sample.
+    name: "Aathi Lead (Kaththi)",
+    partials: [
+      { type: "triangle", ratio: 1, gain: 0.85 },
+      { type: "sine", ratio: 2, gain: 0.45 },
+      { type: "sine", ratio: 3, gain: 0.2 },
+      { type: "sine", ratio: 4.1, gain: 0.1 },   // slight inharmonic shimmer
+    ],
+    amp: { attack: 0.003, decay: 0.55, sustain: 0.14, release: 0.7, decayTail: 3 },
+    filter: { type: "lowpass", base: 2600, keyTrack: 2.8, env: 3800, envDecay: 0.4, q: 0.9 },
+    hammer: 0.18,
+    delaySend: 0.5,   // signature cascading echo
+  },
 
   // ---- Synths & pads ----
   synth: {
@@ -411,6 +426,19 @@ export class AudioEngine {
     this.wet = this.ctx.createGain();
     this.wet.gain.value = 0.22;
 
+    // Rhythmic delay/echo send — instruments opt in via `delaySend`. This is
+    // what gives a bright plucked lead (the Kaththi / "Aathi" theme vibe) its
+    // signature cascading echoes. Echoes feed the master so they also get reverb.
+    this.delayInput = this.ctx.createGain();
+    this.delay = this.ctx.createDelay(1.0);
+    this.delay.delayTime.value = 0.30;
+    this.delayFb = this.ctx.createGain();
+    this.delayFb.gain.value = 0.34;
+    this.delayInput.connect(this.delay);
+    this.delay.connect(this.delayFb);
+    this.delayFb.connect(this.delay);   // feedback loop
+    this.delay.connect(this.master);
+
     this.master.connect(this.limiter);
     this.master.connect(this.reverb);
     this.reverb.connect(this.wet);
@@ -465,6 +493,15 @@ export class AudioEngine {
 
     filter.connect(voiceGain);
     voiceGain.connect(this.master);
+
+    // per-voice echo send (opt-in per instrument)
+    let delaySendNode = null;
+    if (inst.delaySend) {
+      delaySendNode = this.ctx.createGain();
+      delaySendNode.gain.value = inst.delaySend;
+      voiceGain.connect(delaySendNode);
+      delaySendNode.connect(this.delayInput);
+    }
 
     // oscillator partials
     const oscillators = [];
@@ -532,7 +569,7 @@ export class AudioEngine {
       voiceGain.gain.setTargetAtTime(0.0001, t + a.attack + a.decay, a.decayTail / 4);
     }
 
-    const voice = { midi, oscillators, modulator, voiceGain, filter, startedAt: t, amp: a };
+    const voice = { midi, oscillators, modulator, voiceGain, filter, delaySend: delaySendNode, startedAt: t, amp: a };
     this.voices.set(midi, voice);
     this._order.push(midi);
     return voice;
@@ -594,7 +631,7 @@ export class AudioEngine {
     for (const osc of voice.oscillators) { try { osc.stop(stopAt); } catch {} }
     if (voice.modulator) { try { voice.modulator.stop(stopAt); } catch {} }
     voice.oscillators[0].onended = () => {
-      try { voice.voiceGain.disconnect(); voice.filter.disconnect(); } catch {}
+      try { voice.voiceGain.disconnect(); voice.filter.disconnect(); voice.delaySend?.disconnect(); } catch {}
     };
   }
 

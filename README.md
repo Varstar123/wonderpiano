@@ -40,13 +40,13 @@ Chromium-based browser.
   direction (rise / fall / off), colour (per-note rainbow, theme-tinted, or a
   custom colour), style (Rounded, Sharp, Pill, Neon), plus Speed, Thickness and
   Glow sliders.
-- **30 synthesized tones** — pianos (Grand, Bright, Honky-Tonk, Electric,
+- **32 synthesized tones** — pianos (Grand, Bright, Honky-Tonk, Electric,
   Clavinet, Harpsichord), bells & mallets (Celesta, Glockenspiel, Music Box,
   Vibraphone, Marimba, Xylophone, Kalimba, Steel Drum, Tubular Bells, Glass),
   organs & reeds (Cathedral/Rock Organ, Accordion, Harmonica), plucked (Nylon
-  Guitar, Harp, Pluck) and synths (Warm Pad, Strings, Choir, Square/Saw/Sine
-  Lead, Synth Bass, 8-bit Chip). Shape them live with **Volume**, **Space**
-  (reverb) and **Bright** knobs.
+  Guitar, Harp, Pluck, **Aathi Lead** — an echoey homage to the *Kaththi* theme)
+  and synths (Warm Pad, Strings, Choir, Square/Saw/Sine Lead, Synth Bass, 8-bit
+  Chip). Shape them live with **Volume**, **Space** (reverb) and **Bright** knobs.
 - **6 visual themes** — Aurora, Neon, Sunset, Candy Pop, Platinum, Midnight.
 - **Fun extras** — velocity by click height, glissando by dragging, sustain
   (Space / MIDI pedal), octave scrolling, live **chord detection**, a **scale
